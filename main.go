@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"math"
 	"math/rand"
 	"sync"
 	"time"
@@ -19,7 +20,7 @@ func generateRandomElements(size int) []int {
 	}
 	elements := make([]int, size)
 	for i := 0; i < size; i++ {
-		elements[i] = rand.Intn(1000_0000_000)
+		elements[i] = rand.Intn(math.MaxInt)
 	}
 	return elements
 }
@@ -71,7 +72,7 @@ func maxChunks(data []int) int {
 		chunk := data[from:to]
 
 		if i == CHUNKS-1 {
-			chunk = data[from:]
+			chunk = data[from:to]
 		}
 
 		go func(slice []int) {
@@ -91,18 +92,18 @@ func main() {
 	fmt.Println("Ищем максимальное значение в один поток")
 	start := time.Now()
 	max := maximum(slice)
-	elapsed1 := time.Since(start).Microseconds()
+	maximumElapsed := time.Since(start).Microseconds()
 
-	fmt.Printf("Максимальное значение элемента: %d\nВремя поиска: %d ms\n", max, elapsed1)
+	fmt.Printf("Максимальное значение элемента: %d\nВремя поиска: %d ms\n", max, maximumElapsed)
 
 	fmt.Printf("Ищем максимальное значение в %d потоков\n", CHUNKS)
 	// ваш код здесь
 	start = time.Now()
 	max = maxChunks(slice)
-	elapsed2 := time.Since(start).Microseconds()
+	maxChunksElapsed := time.Since(start).Microseconds()
 
-	fmt.Printf("Максимальное значение элемента: %d\nВремя поиска: %d ms\n", max, elapsed2)
+	fmt.Printf("Максимальное значение элемента: %d\nВремя поиска: %d ms\n", max, maxChunksElapsed)
 
-	fmt.Printf("Батчевой поиск в %.2f раз быстрее \n", float64(elapsed1)/float64(elapsed2))
+	fmt.Printf("Батчевой поиск в %.2f раз быстрее \n", float64(maximumElapsed)/float64(maxChunksElapsed))
 
 }
