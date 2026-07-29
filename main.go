@@ -2,7 +2,6 @@ package main
 
 import (
 	"fmt"
-	"math"
 	"math/rand"
 	"sync"
 	"time"
@@ -16,11 +15,11 @@ const (
 // generateRandomElements generates random elements.
 func generateRandomElements(size int) []int {
 	if size <= 0 {
-		return []int{}
+		return nil
 	}
-	elements := make([]int, size)
+	elements := make([]int, 0, size)
 	for i := 0; i < size; i++ {
-		elements[i] = rand.Intn(math.MaxInt)
+		elements = append(elements, rand.Int())
 	}
 	return elements
 }
@@ -28,7 +27,7 @@ func generateRandomElements(size int) []int {
 // maximum returns the maximum number of elements.
 func maximum(data []int) int {
 	if len(data) == 0 {
-		return -1
+		return 0
 	}
 
 	if len(data) == 1 {
@@ -47,7 +46,7 @@ func maximum(data []int) int {
 // maxChunks returns the maximum number of elements in a chunks.
 func maxChunks(data []int) int {
 	if len(data) == 0 {
-		return -1
+		return 0
 	}
 
 	if len(data) == 1 {
@@ -59,7 +58,7 @@ func maxChunks(data []int) int {
 	}
 
 	var wg sync.WaitGroup
-	outputSlice := make([]int, CHUNKS)
+	outputSlice := make([]int, 0, CHUNKS)
 
 	chunkSize := len(data) / CHUNKS
 
@@ -76,7 +75,7 @@ func maxChunks(data []int) int {
 		}
 
 		go func(slice []int) {
-			outputSlice[i] = maximum(chunk)
+			outputSlice = append(outputSlice, maximum(chunk))
 			wg.Done()
 		}(chunk)
 	}
